@@ -1,0 +1,164 @@
+@import "tailwindcss";
+
+@theme {
+  --color-void: #070710;
+  --color-navy: #101020;
+  --color-electric: #367BFF;
+  --color-neon: #9747FF;
+  --font-display: "Space Grotesk", "Inter", system-ui, -apple-system, sans-serif;
+  --font-sans: "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+:root {
+  color-scheme: dark;
+  --bg-void: #070710;
+  --bg-navy: #101020;
+  --accent-blue: #367BFF;
+  --accent-purple: #9747FF;
+}
+
+html {
+  background-color: var(--bg-void);
+  color: #ffffff;
+  font-family: var(--font-sans);
+  scroll-behavior: smooth;
+  scroll-padding-top: 5.5rem;
+  overflow-x: clip;
+}
+
+body {
+  background-color: var(--bg-void);
+  color: #ffffff;
+  overflow-x: clip;
+  min-height: 100dvh;
+}
+
+/* Prevent underlying page scroll when a modal dialog is open */
+body:has(dialog[open]) {
+  overflow: hidden;
+}
+
+/* Futuristic 3D glass surface */
+.glass-panel {
+  background: linear-gradient(
+    145deg,
+    rgba(22, 24, 48, 0.72) 0%,
+    rgba(16, 16, 32, 0.56) 55%,
+    rgba(11, 12, 24, 0.78) 100%
+  );
+  backdrop-filter: blur(20px) saturate(145%);
+  -webkit-backdrop-filter: blur(20px) saturate(145%);
+  box-shadow:
+    0 20px 50px -15px rgba(0, 0, 0, 0.72),
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.12),
+    inset 0 0 24px rgba(54, 123, 255, 0.04);
+}
+
+/* Glowing gradient border using CSS mask */
+.gradient-border {
+  position: relative;
+}
+
+.gradient-border::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1px;
+  background: linear-gradient(
+    135deg,
+    rgba(54, 123, 255, 0.55),
+    rgba(255, 255, 255, 0.12) 45%,
+    rgba(151, 71, 255, 0.55)
+  );
+  -webkit-mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+  transition: opacity 0.3s ease;
+}
+
+.gradient-border-hover:hover::before {
+  background: linear-gradient(
+    135deg,
+    rgba(54, 123, 255, 0.9),
+    rgba(151, 71, 255, 0.85)
+  );
+}
+
+/* 3D Perspective grid */
+.perspective-grid {
+  background-image:
+    linear-gradient(to right, rgba(54, 123, 255, 0.1) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(151, 71, 255, 0.1) 1px, transparent 1px);
+  background-size: 56px 56px;
+  transform: perspective(720px) rotateX(62deg) scale(1.65);
+  transform-origin: center top;
+  mask-image: radial-gradient(ellipse 70% 60% at 50% 35%, black 20%, transparent 80%);
+  -webkit-mask-image: radial-gradient(ellipse 70% 60% at 50% 35%, black 20%, transparent 80%);
+}
+
+/* Subtle custom scrollbar */
+::-webkit-scrollbar {
+  width: 9px;
+}
+
+::-webkit-scrollbar-track {
+  background: #070710;
+}
+
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, #367BFF, #9747FF);
+  border-radius: 999px;
+  border: 2px solid #070710;
+}
+
+/* Accessible native dialog animation & backdrop */
+dialog.portfolio-dialog {
+  margin: auto;
+  padding: 0;
+  border: none;
+  background: transparent;
+  color: #ffffff;
+  max-width: min(92vw, 56rem);
+  max-height: 90dvh;
+  overflow: visible;
+}
+
+dialog.portfolio-dialog::backdrop {
+  background: rgba(7, 7, 16, 0.78);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+
+/* Focus ring consistency */
+:focus-visible {
+  outline: 2px solid #367BFF;
+  outline-offset: 3px;
+}
+
+/* Hide default cursor only when custom desktop cursor is active */
+@media (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  body.has-custom-cursor,
+  body.has-custom-cursor a,
+  body.has-custom-cursor button {
+    cursor: none;
+  }
+}
+
+/* Respect reduced motion preferences */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
