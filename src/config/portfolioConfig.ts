@@ -174,6 +174,7 @@ export const portfolioConfig = {
         { name: 'GPT-2', tag: 'Fine-Tuning' },
         { name: 'Machine Learning', tag: 'Modeling' },
         { name: 'Natural Language Processing', tag: 'Text & Context' },
+        { name: 'AI Agents', tag: 'Automation' },
       ],
     },
     {
